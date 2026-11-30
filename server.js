@@ -545,17 +545,18 @@ app.get('/mis-compras', requireLogin, (req, res) => {
   res.render('my-orders', { pageTitle: 'Mis compras', orders });
 });
 
-// ---------- Errores ----------
+// ---------- Rutas inexistentes: volver a la vidriera ----------
 app.use((req, res) => {
-  res.status(404).render('404', { pageTitle: 'Página no encontrada' });
+  res.redirect('/');
 });
 
 app.use((err, req, res, next) => {
   console.error(err);
-  res.status(500).render('404', {
-    pageTitle: 'Error del servidor',
-    message: 'Algo explotó como un módem de 56k. Probá de nuevo en un rato.',
-  });
+  res.status(500).send(`<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Un momento :: EL GARAGE DIGITAL</title></head>
+<body style="font-family: Verdana, Tahoma, sans-serif; text-align: center; padding: 40px; background: #000a24; color: #ffffcc;">
+  <p>Estamos acomodando las cajas un segundo. <a href="/" style="color: #ffe600;">Volver a la vidriera</a>.</p>
+</body></html>`);
 });
 
 app.listen(PORT, () => {

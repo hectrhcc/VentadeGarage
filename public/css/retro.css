@@ -205,19 +205,6 @@ hr.ridge {
   100% { transform: translateX(-100%); }
 }
 
-.construction {
-  padding: 4px;
-  text-align: center;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  color: #000;
-  background: repeating-linear-gradient(45deg, #ffe600 0 14px, #1a1a1a 14px 28px);
-  border-top: 1px solid #000;
-  border-bottom: 1px solid #000;
-  text-shadow: 0 0 3px #fff, 0 0 6px #ffe600;
-}
-
 /* ---------- mensajes ---------- */
 .flash-zone { padding: 10px 14px 0; }
 
@@ -845,20 +832,10 @@ input[type="file"] {
 .status-sold { color: #cc0000; border-color: #cc0000; background: #fff0f0; }
 .status-available { color: #006000; border-color: #008000; background: #f0fff0; }
 
-/* ---------- estados vacíos / 404 ---------- */
+/* ---------- estados vacíos ---------- */
 .empty { text-align: center; }
 .empty .panel-body { padding: 24px 16px; }
 .empty-title { font-size: 15px; font-weight: bold; color: #000080; margin: 0 0 6px; }
-
-.error-404 {
-  font-family: "Times New Roman", Times, serif;
-  font-size: 90px;
-  font-weight: bold;
-  line-height: 1;
-  margin: 10px 0;
-  color: #cc0000;
-  text-shadow: 3px 3px 0 #ffe600, 6px 6px 0 #000080;
-}
 
 /* ---------- pie ---------- */
 .footer {
