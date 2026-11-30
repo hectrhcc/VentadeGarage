@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+
+<nav class="crumbs"><a href="/">Inicio</a> &raquo; Mis compras</nav>
+
+<h1 class="page-heading">&#128722; MIS COMPRAS</h1>
+
+<% if (!orders.length) { %>
+  <div class="panel empty">
+    <div class="panel-body">
+      <p class="empty-title">&#128533; Todavía no compraste nada.</p>
+      <p>Cuando confirmes un pedido, va a aparecer acá con el contacto del vendedor.</p>
+      <p><a class="btn btn-buy" href="/?view=venta">IR A LA VIDRIERA</a></p>
+    </div>
+  </div>
+<% } else { %>
+  <% orders.forEach(function (o) { %>
+    <div class="panel">
+      <div class="panel-title">
+        <span>PEDIDO Nº <%= o.id.slice(0, 8).toUpperCase() %> &middot; <%= formatDate(o.createdAt) %></span>
+        <span class="winbtns">&times;</span>
+      </div>
+      <div class="panel-body no-pad">
+        <table class="data-table full">
+          <thead>
+            <tr><th>Producto</th><th>Vendedor</th><th>Contacto</th><th>Precio</th></tr>
+          </thead>
+          <tbody>
+            <% o.items.forEach(function (it) { %>
+              <tr>
+                <td><%= it.title %></td>
+                <td><%= it.sellerName %></td>
+                <td><a href="mailto:<%= it.sellerEmail %>"><%= it.sellerEmail %></a></td>
+                <td class="price-cell"><%= formatMoney(it.price) %></td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+        <p class="order-total">TOTAL DEL PEDIDO: <strong><%= formatMoney(o.total) %></strong></p>
+      </div>
+    </div>
+  <% }); %>
+<% } %>
+
+<%- include('partials/footer') %>

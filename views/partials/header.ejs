@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' :: ' : '' %>EL GARAGE DIGITAL</title>
+  <link rel="stylesheet" href="/css/retro.css">
+</head>
+<body>
+<div class="site">
+  <header class="banner">
+    <div class="banner-stars">✦ ✧ ✦</div>
+    <a class="banner-title" href="/">EL GARAGE DIGITAL</a>
+    <div class="banner-sub">★ compra · vende · revende tus cachivaches ★</div>
+    <div class="banner-note">Su galería de compraventa virtual &middot; establecida en 1999 &middot; óptima para 800&times;600</div>
+  </header>
+
+  <nav class="nav">
+    <a href="/">INICIO</a>
+    <a href="/?view=venta">EN VENTA</a>
+    <a href="/?view=vendidos">VENDIDOS</a>
+    <% if (currentUser) { %>
+      <a href="/publicar">PUBLICAR</a>
+      <a href="/mis-productos">MIS COSAS</a>
+      <a href="/mis-compras">MIS COMPRAS</a>
+      <a href="/carrito" class="nav-cart">CARRITO (<%= cartCount %>)</a>
+      <form class="nav-form" action="/salir" method="post">
+        <button class="nav-link" type="submit">SALIR (<%= currentUser.username %>)</button>
+      </form>
+    <% } else { %>
+      <a href="/registro">CREAR CUENTA</a>
+      <a href="/ingresar">INGRESAR</a>
+      <a href="/carrito" class="nav-cart">CARRITO (<%= cartCount %>)</a>
+    <% } %>
+  </nav>
+
+  <div class="ticker">
+    <span class="ticker-label">NOVEDADES</span>
+    <div class="ticker-window">
+      <span class="ticker-text">¡Nuevo sistema de cuentas! Ahora podés publicar tus propios productos con hasta 3 fotos. &nbsp;&nbsp;&nbsp; ¿Vendiste algo? Marcá la publicación como VENDIDA desde "Mis cosas". &nbsp;&nbsp;&nbsp; Recordá: nunca envíes dinero por adelantado a desconocidos. &nbsp;&nbsp;&nbsp; Este sitio se ve mejor con Netscape Navigator 4.7 &nbsp;&nbsp;&nbsp;</span>
+    </div>
+  </div>
+
+  <div class="construction">&#128679; SITIO EN CONSTANTE CONSTRUCCIÓN &mdash; disculpe las molestias &#128679;</div>
+
+  <div class="flash-zone">
+    <% if (flash) { %>
+      <div class="flash flash-<%= flash.type %>">
+        <span class="flash-icon"><%= flash.type === 'ok' ? '[OK]' : '[!]' %></span>
+        <%= flash.text %>
+      </div>
+    <% } %>
+  </div>
+
+  <main class="content">

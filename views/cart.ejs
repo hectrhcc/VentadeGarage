@@ -1,0 +1,81 @@
+<%- include('partials/header') %>
+
+<nav class="crumbs"><a href="/">Inicio</a> &raquo; Carrito de compras</nav>
+
+<h1 class="page-heading">&#128722; TU CARRITO DE COMPRAS</h1>
+
+<% if (!items.length) { %>
+  <div class="panel empty">
+    <div class="panel-body">
+      <p class="empty-title">&#128230; El carrito está vacío.</p>
+      <p>Andá a la vidriera y agregá algún cachivache que te guste.</p>
+      <p><a class="btn btn-buy" href="/?view=venta">&laquo; IR A LA VIDRIERA</a></p>
+    </div>
+  </div>
+<% } else { %>
+  <div class="panel">
+    <div class="panel-title">
+      <span>DETALLE DEL PEDIDO</span>
+      <span class="winbtns">_ &#9633; &times;</span>
+    </div>
+    <div class="panel-body no-pad">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Vendedor</th>
+            <th>Precio</th>
+            <th>Quitar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% items.forEach(function (it) { %>
+            <tr>
+              <td>
+                <div class="cart-item">
+                  <% if (it.product.photos.length) { %>
+                    <img src="/uploads/<%= it.product.photos[0] %>" alt="<%= it.product.title %>">
+                  <% } else { %>
+                    <span class="no-photo small">SIN FOTO</span>
+                  <% } %>
+                  <div>
+                    <a href="/producto/<%= it.product.id %>"><strong><%= it.product.title %></strong></a>
+                    <div class="meta"><%= it.product.category %> &middot; <%= it.product.condition %></div>
+                  </div>
+                </div>
+              </td>
+              <td><%= it.seller ? it.seller.username : 'desconocido' %></td>
+              <td class="price-cell"><%= formatMoney(it.product.price) %></td>
+              <td>
+                <form action="/carrito/quitar/<%= it.product.id %>" method="post">
+                  <button class="btn btn-small" type="submit">QUITAR</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="checkout">
+    <div class="panel total-panel">
+      <div class="panel-title">
+        <span>TOTAL A PAGAR</span>
+        <span class="winbtns">&times;</span>
+      </div>
+      <div class="panel-body">
+        <p class="total-line"><span>Artículos:</span> <strong><%= items.length %></strong></p>
+        <p class="total-line"><span>Envío:</span> <strong>a coordinar</strong></p>
+        <p class="grand-total"><%= formatMoney(total) %></p>
+        <form action="/carrito/comprar" method="post">
+          <button class="btn btn-buy big" type="submit">CONFIRMAR COMPRA &raquo;</button>
+        </form>
+        <p class="side-small">Al confirmar, los productos se marcan como vendidos y te mostramos el correo de cada vendedor para coordinar el pago y la entrega. Esta web no cobra nada online.</p>
+        <p><a href="/?view=venta">&laquo; seguir comprando</a></p>
+      </div>
+    </div>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

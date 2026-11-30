@@ -1,0 +1,29 @@
+{
+  "name": "ventadegarage",
+  "version": "1.0.0",
+  "description": "El Garage Digital: compraventa de cachivaches con estética retro de fines de los 90",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hectrhcc/VentadeGarage.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/hectrhcc/VentadeGarage/issues"
+  },
+  "homepage": "https://github.com/hectrhcc/VentadeGarage#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0"
+  }
+}

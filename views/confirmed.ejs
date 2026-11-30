@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+
+<div class="narrow wide">
+  <div class="panel">
+    <div class="panel-title">
+      <span>&#9989; COMPRA REGISTRADA Nº <%= order.id.slice(0, 8).toUpperCase() %></span>
+      <span class="winbtns">_ &#9633; &times;</span>
+    </div>
+    <div class="panel-body">
+      <div class="success-box">
+        <p class="success-title">&#127881; ¡Listo! Tu pedido quedó registrado.</p>
+        <p>Los productos ya figuran como <strong>VENDIDOS</strong>. Ahora escribile a cada vendedor para coordinar el pago y la entrega.</p>
+        <p class="side-small">Fecha del pedido: <%= formatDate(order.createdAt) %></p>
+      </div>
+
+      <h2>&#9654; PRODUCTOS</h2>
+      <table class="data-table full">
+        <thead>
+          <tr><th>Producto</th><th>Vendedor</th><th>Correo del vendedor</th><th>Precio</th></tr>
+        </thead>
+        <tbody>
+          <% order.items.forEach(function (it) { %>
+            <tr>
+              <td><%= it.title %></td>
+              <td><%= it.sellerName %></td>
+              <td><a href="mailto:<%= it.sellerEmail %>"><%= it.sellerEmail %></a></td>
+              <td class="price-cell"><%= formatMoney(it.price) %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+
+      <p class="grand-total right">TOTAL: <%= formatMoney(order.total) %></p>
+
+      <div class="form-buttons">
+        <a class="btn btn-buy" href="/?view=venta">SEGUIR COMPRANDO</a>
+        <a class="btn" href="/mis-compras">VER MIS COMPRAS</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

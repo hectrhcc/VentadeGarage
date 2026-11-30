@@ -1,0 +1,79 @@
+<%- include('partials/header') %>
+
+<nav class="crumbs"><a href="/">Inicio</a> &raquo; Mis publicaciones</nav>
+
+<h1 class="page-heading">&#128230; MIS COSAS EN VENTA</h1>
+
+<div class="toolbar">
+  <a class="btn btn-buy" href="/publicar">+ PUBLICAR OTRO PRODUCTO</a>
+  <span class="toolbar-info"><%= products.length %> publicación<%= products.length === 1 ? '' : 'es' %></span>
+</div>
+
+<% if (!products.length) { %>
+  <div class="panel empty">
+    <div class="panel-body">
+      <p class="empty-title">&#128533; Todavía no publicaste nada.</p>
+      <p>Publicá tu primer cachivache y empezá a vender.</p>
+      <p><a class="btn btn-buy" href="/publicar">PUBLICAR MI PRIMER PRODUCTO</a></p>
+    </div>
+  </div>
+<% } else { %>
+  <div class="panel">
+    <div class="panel-title">
+      <span>LISTADO DE PUBLICACIONES</span>
+      <span class="winbtns">_ &#9633; &times;</span>
+    </div>
+    <div class="panel-body no-pad">
+      <table class="cart-table admin-table">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% products.forEach(function (p) { %>
+            <tr class="<%= p.status === 'sold' ? 'row-sold' : '' %>">
+              <td>
+                <div class="cart-item">
+                  <% if (p.photos.length) { %>
+                    <img src="/uploads/<%= p.photos[0] %>" alt="<%= p.title %>">
+                  <% } else { %>
+                    <span class="no-photo small">SIN FOTO</span>
+                  <% } %>
+                  <div>
+                    <a href="/producto/<%= p.id %>"><strong><%= p.title %></strong></a>
+                    <div class="meta"><%= p.category %> &middot; <%= formatDate(p.createdAt) %> &middot; <%= p.photos.length %> foto<%= p.photos.length === 1 ? '' : 's' %></div>
+                  </div>
+                </div>
+              </td>
+              <td class="price-cell"><%= formatMoney(p.price) %></td>
+              <td>
+                <% if (p.status === 'sold') { %>
+                  <span class="status-badge status-sold">VENDIDO</span>
+                <% } else { %>
+                  <span class="status-badge status-available">EN VENTA</span>
+                <% } %>
+              </td>
+              <td>
+                <div class="row-actions">
+                  <form action="/producto/<%= p.id %>/estado" method="post">
+                    <button class="btn btn-small" type="submit"><%= p.status === 'sold' ? 'PONER EN VENTA' : 'MARCAR VENDIDO' %></button>
+                  </form>
+                  <a class="btn btn-small" href="/producto/<%= p.id %>/editar">EDITAR</a>
+                  <form action="/producto/<%= p.id %>/eliminar" method="post" data-confirm="¿Seguro que querés eliminar &quot;<%= p.title %>&quot;? Esta acción no se puede deshacer.">
+                    <button class="btn btn-small btn-danger" type="submit">ELIMINAR</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

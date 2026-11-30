@@ -1,0 +1,100 @@
+<%- include('partials/header') %>
+
+<nav class="crumbs"><a href="/">Inicio</a> &raquo; <%= editing ? 'Editar publicación' : 'Publicar producto' %></nav>
+
+<div class="narrow wide">
+  <div class="panel">
+    <div class="panel-title">
+      <span><%= editing ? '&#9998; EDITAR PUBLICACIÓN' : '&#128230; PUBLICAR UN PRODUCTO' %></span>
+      <span class="winbtns">_ &#9633; &times;</span>
+    </div>
+    <div class="panel-body">
+      <p class="intro"><%= editing ? 'Modificá los datos de tu publicación. También podés cambiar el estado y las fotos.' : 'Completá la ficha de tu cachivache. Los campos con * son obligatorios.' %></p>
+
+      <% if (errors.length) { %>
+        <div class="error-box">
+          <strong>No se pudo guardar:</strong>
+          <ul><% errors.forEach(function (e) { %><li><%= e %></li><% }); %></ul>
+        </div>
+      <% } %>
+
+      <form class="stack" action="<%= editing ? '/producto/' + product.id + '/editar' : '/publicar' %>" method="post" enctype="multipart/form-data">
+        <label for="title">Título de la publicación *</label>
+        <input id="title" type="text" name="title" maxlength="90" value="<%= form.title || '' %>" placeholder="ej: Televisor CRT 21 pulgadas con control" required>
+
+        <div class="form-row">
+          <div>
+            <label for="category">Categoría *</label>
+            <select id="category" name="category" required>
+              <option value="">-- Elegir --</option>
+              <% CATEGORIES.forEach(function (c) { %>
+                <option value="<%= c %>" <%= form.category === c ? 'selected' : '' %>><%= c %></option>
+              <% }); %>
+            </select>
+          </div>
+          <div>
+            <label for="condition">Estado del artículo *</label>
+            <select id="condition" name="condition" required>
+              <option value="">-- Elegir --</option>
+              <% CONDITIONS.forEach(function (c) { %>
+                <option value="<%= c %>" <%= form.condition === c ? 'selected' : '' %>><%= c %></option>
+              <% }); %>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="price">Precio en pesos *</label>
+            <div class="money-input">
+              <span>$</span>
+              <input id="price" type="number" name="price" min="0.01" max="99999999" step="0.01" value="<%= form.price || form.price === 0 ? form.price : '' %>" placeholder="0.00" required>
+            </div>
+          </div>
+          <div>
+            <label for="location">Ubicación / barrio</label>
+            <input id="location" type="text" name="location" maxlength="60" value="<%= form.location || '' %>" placeholder="ej: Villa Urquiza">
+          </div>
+        </div>
+
+        <label for="description">Descripción *</label>
+        <textarea id="description" name="description" rows="7" maxlength="2000" placeholder="Contá qué es, cómo está, qué incluye, si tiene detalles..." required><%= form.description || '' %></textarea>
+        <span class="hint">Mínimo 10 caracteres. Sé honesto con los detalles: genera más confianza.</span>
+
+        <fieldset class="status-field">
+          <legend>Estado de la publicación *</legend>
+          <label class="radio"><input type="radio" name="status" value="available" <%= form.status !== 'sold' ? 'checked' : '' %>> <strong>EN VENTA</strong> — aparece en la vidriera y se puede comprar.</label>
+          <label class="radio"><input type="radio" name="status" value="sold" <%= form.status === 'sold' ? 'checked' : '' %>> <strong>VENDIDO</strong> — se muestra con la marca de vendido y no se puede comprar.</label>
+        </fieldset>
+
+        <fieldset class="photo-field">
+          <legend>Fotos <span class="hint-inline">(máximo 3, hasta 5 MB cada una)</span></legend>
+
+          <% if (editing && form.photos && form.photos.length) { %>
+            <p class="hint">Destildá una foto para borrarla de la publicación:</p>
+            <div class="existing-photos">
+              <% form.photos.forEach(function (photo) { %>
+                <label class="keep-photo">
+                  <img src="/uploads/<%= photo %>" alt="Foto actual">
+                  <span><input type="checkbox" name="keep_<%= photo %>" value="1" checked> Conservar</span>
+                </label>
+              <% }); %>
+            </div>
+          <% } %>
+
+          <label for="photos" class="file-label">SUBIR FOTO(S) — JPG, PNG, GIF o WEBP</label>
+          <input id="photos" type="file" name="photos" accept="image/jpeg,image/png,image/gif,image/webp" multiple>
+          <p class="hint">Podés elegir hasta 3 archivos a la vez. Si ya tenés fotos guardadas, el total no puede pasar de 3.</p>
+          <div id="photo-preview" class="photo-preview"></div>
+        </fieldset>
+
+        <div class="form-buttons">
+          <button class="btn btn-buy" type="submit"><%= editing ? 'GUARDAR CAMBIOS' : 'PUBLICAR PRODUCTO' %></button>
+          <a class="btn" href="<%= editing ? '/mis-productos' : '/' %>">CANCELAR</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

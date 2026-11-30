@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+<div class="narrow">
+  <div class="panel">
+    <div class="panel-title">
+      <span>&#128274; INICIAR SESIÓN</span>
+      <span class="winbtns">_ &#9633; &times;</span>
+    </div>
+    <div class="panel-body">
+      <p class="intro">Ingresá con tu usuario (o correo) y contraseña para publicar productos y comprar.</p>
+
+      <% if (errors.length) { %>
+        <div class="error-box">
+          <strong>No pudimos ingresar:</strong>
+          <ul><% errors.forEach(function (e) { %><li><%= e %></li><% }); %></ul>
+        </div>
+      <% } %>
+
+      <form class="stack" action="/ingresar" method="post">
+        <label for="username">Usuario o correo electrónico</label>
+        <input id="username" type="text" name="username" value="<%= form.username || '' %>" required autofocus>
+
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" name="password" required>
+
+        <div class="form-buttons">
+          <button class="btn btn-buy" type="submit">ENTRAR AL GARAGE</button>
+          <a class="btn" href="/">CANCELAR</a>
+        </div>
+      </form>
+
+      <hr class="ridge">
+      <p class="side-small">¿Todavía no tenés cuenta? <a href="/registro">Creá una gratis &raquo;</a></p>
+      <p class="side-small demo-box">Cuenta de demostración: usuario <code>vecino</code> &middot; contraseña <code>vecino123</code></p>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

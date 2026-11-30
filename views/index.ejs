@@ -1,0 +1,141 @@
+<%- include('partials/header') %>
+
+<div class="cols">
+  <section class="col-main">
+    <div class="panel">
+      <div class="panel-title">
+        <span>&#9654; BUSCADOR DE CACHIVACHES</span>
+        <span class="winbtns">_ &#9633; &times;</span>
+      </div>
+      <div class="panel-body">
+        <form class="search" action="/" method="get">
+          <input type="hidden" name="view" value="<%= view %>">
+          <label for="q">¿Qué estás buscando?</label>
+          <input id="q" type="text" name="q" value="<%= q %>" placeholder="ej: televisor, sillón, Play 2...">
+          <select name="cat" aria-label="Categoría">
+            <option value="">-- Todas las categorías --</option>
+            <% CATEGORIES.forEach(function (c) { %>
+              <option value="<%= c %>" <%= cat === c ? 'selected' : '' %>><%= c %></option>
+            <% }); %>
+          </select>
+          <button class="btn" type="submit">BUSCAR</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <a class="tab <%= view === 'venta' ? 'tab-active' : '' %>" href="/?view=venta<%= q ? '&q=' + encodeURIComponent(q) : '' %><%= cat ? '&cat=' + encodeURIComponent(cat) : '' %>">EN VENTA</a>
+      <a class="tab <%= view === 'vendidos' ? 'tab-active' : '' %>" href="/?view=vendidos<%= q ? '&q=' + encodeURIComponent(q) : '' %><%= cat ? '&cat=' + encodeURIComponent(cat) : '' %>">VENDIDOS</a>
+      <a class="tab <%= view === 'todos' ? 'tab-active' : '' %>" href="/?view=todos<%= q ? '&q=' + encodeURIComponent(q) : '' %><%= cat ? '&cat=' + encodeURIComponent(cat) : '' %>">TODOS</a>
+      <span class="tabs-info"><%= products.length %> resultado<%= products.length === 1 ? '' : 's' %></span>
+    </div>
+
+    <% if (!products.length) { %>
+      <div class="panel empty">
+        <div class="panel-body">
+          <p class="empty-title">&#9749; No hay nada por acá...</p>
+          <p>No encontramos productos con esos filtros. Probá con otra búsqueda o mirá todo lo que está en venta.</p>
+          <p><a class="btn" href="/?view=venta">&laquo; VER TODA LA VIDRIERA</a></p>
+        </div>
+      </div>
+    <% } else { %>
+      <div class="grid">
+        <% products.forEach(function (p) { %>
+          <article class="card">
+            <div class="winbar">
+              <span class="winbar-text"><%= p.title %></span>
+              <span class="winbtns">_ &#9633; &times;</span>
+            </div>
+            <a class="card-photo" href="/producto/<%= p.id %>">
+              <% if (p.photos.length) { %>
+                <img src="/uploads/<%= p.photos[0] %>" alt="<%= p.title %>">
+              <% } else { %>
+                <span class="no-photo">SIN<br>FOTO</span>
+              <% } %>
+              <% if (p.status === 'sold') { %><span class="stamp">VENDIDO</span><% } %>
+            </a>
+            <div class="card-body">
+              <h3><a href="/producto/<%= p.id %>"><%= p.title %></a></h3>
+              <div class="meta"><%= p.category %> &middot; <%= p.condition %><%= p.location ? ' · ' + p.location : '' %></div>
+              <p class="desc"><%= excerpt(p.description) %></p>
+              <div class="card-foot">
+                <span class="price"><%= formatMoney(p.price) %></span>
+                <a class="btn btn-small" href="/producto/<%= p.id %>">VER FICHA</a>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </section>
+
+  <aside class="sidebar">
+    <div class="panel">
+      <div class="panel-title">
+        <span>&#128100; TU CUENTA</span>
+        <span class="winbtns">&times;</span>
+      </div>
+      <div class="panel-body">
+        <% if (currentUser) { %>
+          <p class="side-hello">Hola, <strong><%= currentUser.username %></strong>!</p>
+          <ul class="side-links">
+            <li><a href="/publicar">&#9654; Publicar un producto</a></li>
+            <li><a href="/mis-productos">&#9654; Administrar mis cosas</a></li>
+            <li><a href="/mis-compras">&#9654; Ver mis compras</a></li>
+            <li><a href="/carrito">&#9654; Mi carrito (<%= cartCount %>)</a></li>
+          </ul>
+        <% } else { %>
+          <p>Ingresá con tu cuenta para publicar y comprar:</p>
+          <form class="mini-form" action="/ingresar" method="post">
+            <input type="text" name="username" placeholder="usuario" required>
+            <input type="password" name="password" placeholder="contraseña" required>
+            <button class="btn btn-small" type="submit">ENTRAR</button>
+          </form>
+          <p class="side-small">¿No tenés cuenta? <a href="/registro">Registrate gratis &raquo;</a></p>
+          <p class="side-small">Demo: <code>vecino</code> / <code>vecino123</code></p>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>&#128064; CONTADOR DE VISITAS</span>
+        <span class="winbtns">&times;</span>
+      </div>
+      <div class="panel-body counter-box">
+        <div class="counter">
+          <% String(visits).padStart(6, '0').split('').forEach(function (d) { %><span class="counter-digit"><%= d %></span><% }); %>
+        </div>
+        <p class="side-small">Sos parte de la comunidad.<br><span class="blink">&#9679;</span> EN LÍNEA AHORA: 1</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>&#128193; CATEGORÍAS</span>
+        <span class="winbtns">&times;</span>
+      </div>
+      <div class="panel-body">
+        <ul class="side-cats">
+          <li><a href="/?view=<%= view %>">Todas</a></li>
+          <% CATEGORIES.forEach(function (c) { %>
+            <li><a href="/?view=<%= view %>&cat=<%= encodeURIComponent(c) %>"><%= c %></a></li>
+          <% }); %>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel tip">
+      <div class="panel-title">
+        <span>&#9888; CONSEJO DEL DÍA</span>
+        <span class="winbtns">&times;</span>
+      </div>
+      <div class="panel-body">
+        <p class="side-small">Revisá siempre el producto antes de pagar. Nunca transfieras dinero sin ver lo que comprás.</p>
+        <p class="side-small"><strong><%= totalAvailable %></strong> productos disponibles ahora mismo.</p>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<%- include('partials/footer') %>

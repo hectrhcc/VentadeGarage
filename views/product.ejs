@@ -1,0 +1,108 @@
+<%- include('partials/header') %>
+
+<nav class="crumbs"><a href="/">Inicio</a> &raquo; <a href="/?cat=<%= encodeURIComponent(product.category) %>"><%= product.category %></a> &raquo; <%= product.title %></nav>
+
+<div class="product-layout">
+  <section class="product-main">
+    <div class="panel">
+      <div class="panel-title">
+        <span>&#9654; FICHA DEL PRODUCTO</span>
+        <span class="winbtns">_ &#9633; &times;</span>
+      </div>
+      <div class="panel-body">
+        <div class="gallery">
+          <div class="gallery-main">
+            <% if (product.photos.length) { %>
+              <img id="main-photo" src="/uploads/<%= product.photos[0] %>" alt="<%= product.title %>">
+            <% } else { %>
+              <span class="no-photo big">SIN<br>FOTO<br><small>el vendedor no subió imágenes</small></span>
+            <% } %>
+            <% if (product.status === 'sold') { %><span class="stamp big-stamp">VENDIDO</span><% } %>
+          </div>
+          <% if (product.photos.length > 1) { %>
+            <div class="thumbs">
+              <% product.photos.forEach(function (photo, i) { %>
+                <button type="button" class="thumb" data-src="/uploads/<%= photo %>">
+                  <img src="/uploads/<%= photo %>" alt="Foto <%= i + 1 %> de <%= product.title %>">
+                </button>
+              <% }); %>
+            </div>
+          <% } %>
+        </div>
+
+        <h1 class="product-title"><%= product.title %></h1>
+        <p class="meta">
+          <%= product.category %> &middot; <%= product.condition %>
+          <% if (product.location) { %> &middot; &#128205; <%= product.location %><% } %>
+          &middot; publicado el <%= formatDate(product.createdAt) %>
+        </p>
+
+        <div class="price-plate">
+          <span class="price-label">PRECIO:</span>
+          <span class="price-big <%= product.status === 'sold' ? 'price-sold' : '' %>"><%= formatMoney(product.price) %></span>
+          <% if (product.status === 'sold') { %>
+            <span class="sold-tag">VENDIDO el <%= formatDate(product.soldAt) %></span>
+          <% } else { %>
+            <span class="available-tag">&#9679; DISPONIBLE</span>
+          <% } %>
+        </div>
+
+        <h2>&#9654; DESCRIPCIÓN</h2>
+        <p class="description"><%= product.description %></p>
+
+        <h2>&#9654; DATOS DEL VENDEDOR</h2>
+        <table class="data-table">
+          <tr><th>Usuario</th><td><%= seller.username %></td></tr>
+          <tr><th>Ubicación</th><td><%= product.location || 'No informada' %></td></tr>
+          <tr><th>Estado del artículo</th><td><%= product.condition %></td></tr>
+          <tr><th>Publicación</th><td><%= formatDate(product.createdAt) %></td></tr>
+        </table>
+
+        <div class="product-actions">
+          <% if (isOwner) { %>
+            <a class="btn" href="/producto/<%= product.id %>/editar">EDITAR PUBLICACIÓN</a>
+            <a class="btn" href="/mis-productos">MIS COSAS</a>
+            <p class="side-small">Este producto es tuyo: no podés comprarlo.</p>
+          <% } else if (product.status === 'sold') { %>
+            <button class="btn" type="button" disabled>PRODUCTO VENDIDO</button>
+            <a class="btn" href="/?view=venta">&laquo; SEGUIR MIRANDO</a>
+          <% } else { %>
+            <form action="/carrito/agregar/<%= product.id %>" method="post">
+              <button class="btn btn-buy" type="submit">&#128722; AGREGAR AL CARRITO</button>
+            </form>
+            <a class="btn" href="/carrito">VER CARRITO</a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="sidebar">
+    <div class="panel">
+      <div class="panel-title">
+        <span>&#128161; CÓMO COMPRAR</span>
+        <span class="winbtns">&times;</span>
+      </div>
+      <div class="panel-body">
+        <ol class="steps">
+          <li>Agregá el producto al carrito.</li>
+          <li>Confirmá la compra.</li>
+          <li>Te mostramos el correo del vendedor.</li>
+          <li>Coordiná pago y entrega por e-mail.</li>
+        </ol>
+        <p class="side-small">Esta web no cobra comisiones ni procesa pagos.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">
+        <span>&#128737; COMPRA SEGURA</span>
+        <span class="winbtns">&times;</span>
+      </div>
+      <div class="panel-body">
+        <p class="side-small">Juntate en un lugar público para la entrega. Revisá el producto antes de pagar.</p>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<%- include('partials/footer') %>
