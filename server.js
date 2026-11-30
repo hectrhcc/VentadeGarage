@@ -33,6 +33,8 @@ try {
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.disable('x-powered-by');
+// Vercel termina TLS en su proxy: confiamos en X-Forwarded-Proto para que la cookie segura se emita.
+app.set('trust proxy', 1);
 
 app.use(express.urlencoded({ extended: false, limit: '200kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
