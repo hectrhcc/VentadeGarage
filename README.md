@@ -35,9 +35,14 @@ También podés crear tu propia cuenta desde **CREAR CUENTA**.
 
 - Node.js + Express + EJS, sin build frontend.
 - Datos en `data/db.json` (se crea solo, con productos de ejemplo la primera vez). Fotos en `uploads/`.
-- Las sesiones usan el almacén en memoria de `express-session`: al reiniciar el servidor hay que volver a iniciar sesión. Para producción conviene un store persistente.
+- Las sesiones se guardan en una cookie firmada (`cookie-session`), así que sobreviven a reinicios y no dependen de la memoria del servidor.
 - No procesa pagos online: la compra registra el pedido y muestra el contacto del vendedor.
-- Pensado para una sola instancia; si se escala a varias, conviene reemplazar el almacén JSON por una base de datos y las sesiones en memoria por un store compartido.
+
+## Despliegue en Vercel
+
+El proyecto funciona en Vercel tal cual: detecta la variable `VERCEL` y guarda la base y las fotos en `/tmp`, porque el resto del sistema de archivos es de solo lectura.
+
+**Limitación:** en Vercel el disco es efímero. Los datos y las fotos se pierden cuando la función arranca en frío o se vuelve a desplegar, y cada instancia tiene su propia copia. Para uso real hace falta una base de datos y un almacenamiento de archivos externos (por ejemplo Postgres y un bucket), o desplegar en un servidor con disco persistente.
 
 ## Estructura
 

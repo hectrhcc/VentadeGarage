@@ -1,8 +1,9 @@
 const express = require('express');
-const session = require('express-session');
+const session = require('cookie-session');
 const multer = require('multer');
 const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
+const os = require('os');
 const path = require('path');
 const fs = require('fs');
 const db = require('./lib/db');
@@ -18,8 +19,15 @@ const {
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const UPLOAD_DIR = path.join(__dirname, 'uploads');
-fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+// En Vercel el proyecto es de solo lectura: usamos /tmp para las fotos.
+const UPLOAD_DIR =
+  process.env.UPLOAD_DIR ||
+  (process.env.VERCEL ? path.join(os.tmpdir(), 'garage-digital-uploads') : path.join(__dirname, 'uploads'));
+try {
+  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+} catch (err) {
+  console.error('No se pudo crear la carpeta de fotos:', err.message);
+}
 
 // ---------- Configuración general ----------
 app.set('view engine', 'ejs');
@@ -31,10 +39,12 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(UPLOAD_DIR));
 app.use(
   session({
-    secret: process.env.SESSION_SECRET || 'garage-digital-clave-de-desarrollo-1999',
-    resave: false,
-    saveUninitialized: false,
-    cookie: { httpOnly: true, sameSite: 'lax', maxAge: 1000 * 60 * 60 * 24 * 7 },
+    name: 'garage-sesion',
+    keys: [process.env.SESSION_SECRET || 'garage-digital-clave-de-desarrollo-1999'],
+    maxAge: 1000 * 60 * 60 * 24 * 7,
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
   })
 );
 
@@ -240,7 +250,8 @@ app.post('/ingresar', (req, res) => {
 });
 
 app.post('/salir', (req, res) => {
-  req.session.destroy(() => res.redirect('/'));
+  req.session = null;
+  res.redirect('/');
 });
 
 // ---------- Publicar ----------
